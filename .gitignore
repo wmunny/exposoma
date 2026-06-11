@@ -1,0 +1,22 @@
+# Datos crudos (archivos muy grandes)
+*.csv
+*.xlsx
+*.xls
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+.venv
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exposoma laboral · Panel interactivo (Europa)</title>
+  <meta name="description" content="Panel interactivo del exposoma laboral en Europa: prevalencia de riesgos por ocupación, país, sexo y año." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="vendor/chart.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="spinner"></div>
+    <p>Cargando datos del exposoma…</p>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◑</span>
+      <div>
+        <h1>Exposoma laboral · Europa</h1>
+        <p class="subtitle">Panel para la dirección de prevención · Matriz empleo-exposición (JEM)</p>
+      </div>
+    </div>
+    <div class="header-meta" id="headerMeta"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="filters">
+      <h2>Filtros</h2>
+
+      <div class="filter-group">
+        <label>País <span class="hint-inline">(referencia: España)</span></label>
+        <div id="countryChips" class="chips"></div>
+      </div>
+
+      <div class="filter-group">
+        <label>Sexo</label>
+        <div id="sexChips" class="chips"></div>
+      </div>
+
+      <div class="filter-group">
+        <label>Año <span id="yearLabel" class="year-value"></span></label>
+        <input type="range" id="yearSlider" />
+        <div class="year-ticks" id="yearTicks"></div>
+      </div>
+
+      <div class="filter-group">
+        <label>Exposición / agente</label>
+        <div class="agent-select" id="agentSelect">
+          <button type="button" class="agent-trigger" id="agentTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="agent-current"><span class="agent-dot" id="agentDot"></span><span id="agentLabel">—</span></span>
+            <span class="chev">▾</span>
+          </button>
+          <div class="agent-menu" id="agentMenu" role="listbox"></div>
+        </div>
+        <div id="domainHint" class="domain-hint"></div>
+      </div>
+
+      <div class="filter-group">
+        <label>Nivel de intensidad</label>
+        <div id="levelChips" class="chips"></div>
+      </div>
+
+      <button id="resetBtn" class="reset-btn">↺ Restablecer filtros</button>
+
+      <div class="legend-note">
+        <strong>Prevalencia</strong> = trabajadores expuestos ÷ población de referencia.
+        Los <em>niveles</em> (bajo / medio / alto) reflejan la intensidad de la exposición.
+        Algunos agentes no tienen intensidad en la fuente y se muestran como <em>Sin nivel</em> (N/A).
+        Datos estáticos 2011–2021 · 289 ocupaciones · <strong>13 agentes</strong>.
+        <br><br>
+        Estos <strong>13 agentes son el conjunto completo</strong> de la matriz empleo-exposición
+        <em>EuroJEM</em> del proyecto <strong>EPHOR</strong>: no es una selección parcial.
+        El visor oficial de EPHOR lista 14 exposiciones; aquí no figura <em>«Empleo precario»</em>
+        (<em>Precarious employment</em>) porque no se incluye en este conjunto de datos.
+      </div>
+    </aside>
+
+    <main class="content">
+      <nav class="tabs">
+        <button class="tab active" data-tab="panorama">Panorama</button>
+        <button class="tab" data-tab="combinacion">Combinación de riesgos por ocupación</button>
+      </nav>
+
+      <section class="kpis" id="kpis"></section>
+
+      <!-- ============ PANORAMA ============ -->
+      <div class="tab-panel" id="tab-panorama">
+        <div class="grid">
+          <div class="card span-2">
+            <div class="card-head">
+              <h3>Prevalencia de exposición por país</h3>
+              <span class="card-sub" id="prevSub"></span>
+            </div>
+            <div class="chart-wrap"><canvas id="chartCountry"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Distribución por intensidad</h3>
+              <span class="card-sub">Trabajadores expuestos</span>
+            </div>
+            <div class="chart-wrap"><canvas id="chartLevel"></canvas></div>
+          </div>
+
+          <div class="card span-2">
+            <div class="card-head">
+              <h3>Evolución temporal (2011–2021)</h3>
+              <span class="card-sub" id="trendSub"></span>
+            </div>
+            <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Brecha por sexo</h3>
+              <span class="card-sub">Prevalencia H vs M</span>
+            </div>
+            <div class="chart-wrap"><canvas id="chartSex"></canvas></div>
+          </div>
+
+          <div class="card span-3">
+            <div class="card-head">
+              <h3>Ranking de exposiciones</h3>
+              <span class="card-sub">Trabajadores expuestos por agente · clic para seleccionar</span>
+            </div>
+            <p class="card-desc">
+              Se muestran los <strong>13 agentes del conjunto completo</strong> de la matriz empleo-exposición
+              <em>EuroJEM</em> (proyecto EPHOR). No es una selección parcial: el visor oficial de EPHOR
+              incluye 14 exposiciones; aquí no figura <em>«Empleo precario»</em>
+              (<em>Precarious employment</em>) porque no está en este conjunto de datos.
+            </p>
+            <div class="chart-wrap tall"><canvas id="chartSubstance"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ COMBINACIÓN ============ -->
+      <div class="tab-panel" id="tab-combinacion" hidden>
+        <div class="grid">
+          <div class="card span-3">
+            <div class="card-head">
+              <h3>Mapa de calor · ocupación × riesgo</h3>
+              <span class="card-sub" id="heatSub"></span>
+            </div>
+            <p class="card-desc">
+              Cada fila es una ocupación; cada columna, un agente. Elige <strong>cómo colorear</strong>:
+              por <em>nº de expuestos</em> (volumen de trabajadores) o por <em>intensidad</em> del nivel
+              (Alto&nbsp;&gt;&nbsp;Medio&nbsp;&gt;&nbsp;Bajo, con marca A/M/B), pensado para prevención.
+              Puedes elegir también si las filas muestran las ocupaciones principales del <strong>agente seleccionado</strong>,
+              las de mayor carga global o una vista ampliada/buscable.
+              Pasa el cursor para ver cifras y haz clic en una fila para ver su perfil.
+            </p>
+            <div class="hm-controls" aria-label="Filas de la matriz">
+              <div class="hm-mode">
+                <span>Filas de la matriz</span>
+                <span class="hm-mode-item">
+                  <button type="button" class="hm-mode-btn active" data-hm-mode="agent">Top agente</button>
+                  <span class="help-tip" tabindex="0" aria-label="Top agente: muestra las ocupaciones más expuestas al agente seleccionado. Úsalo para investigar un riesgo concreto, como Níquel, Sílice o Ruido.">?</span>
+                </span>
+                <span class="hm-mode-item">
+                  <button type="button" class="hm-mode-btn" data-hm-mode="global">Top global</button>
+                  <span class="help-tip" tabindex="0" aria-label="Top global: muestra las ocupaciones con mayor carga total sumando todos los agentes. Sirve para ver qué puestos acumulan más riesgos en conjunto.">?</span>
+                </span>
+                <span class="hm-mode-item">
+                  <button type="button" class="hm-mode-btn" data-hm-mode="all">Todas / buscar</button>
+                  <span class="help-tip" tabindex="0" aria-label="Todas / buscar: permite localizar una ocupación concreta dentro del conjunto de ocupaciones y revisar su patrón de exposición.">?</span>
+                </span>
+              </div>
+              <input id="heatmapSearch" class="hm-search" type="search" placeholder="Buscar ocupación en la matriz…" autocomplete="off" hidden />
+            </div>
+            <div class="hm-controls hm-controls-color" aria-label="Modo de color">
+              <div class="hm-mode">
+                <span>Colorear por</span>
+                <span class="hm-mode-item">
+                  <button type="button" class="hm-color-btn active" data-hm-color="count">Nº de expuestos</button>
+                  <span class="help-tip" tabindex="0" aria-label="Nº de expuestos: el color indica cuántos trabajadores están expuestos (volumen). Una ocupación muy numerosa puede verse oscura aunque su intensidad sea baja.">?</span>
+                </span>
+                <span class="hm-mode-item">
+                  <button type="button" class="hm-color-btn" data-hm-color="intensity">Intensidad</button>
+                  <span class="help-tip" tabindex="0" aria-label="Intensidad: el color indica el nivel de gravedad (Alto > Medio > Bajo) con la marca A/M/B. Útil para prevención: destaca la exposición severa aunque afecte a menos personas.">?</span>
+                </span>
+              </div>
+            </div>
+            <div class="hm-legend" id="hmLegend" aria-label="Leyenda del mapa de calor">
+              <span><i class="hm-leg hm-leg-color"></i>Color = nº de trabajadores expuestos (volumen)</span>
+              <span><i class="hm-leg hm-leg-na"></i>s/n = exposición sin nivel de intensidad</span>
+              <span><i class="hm-leg hm-leg-empty"></i>Vacío = sin exposición con los filtros actuales</span>
+            </div>
+            <div class="heatmap-wrap" id="heatmap"></div>
+          </div>
+
+          <div class="card span-2">
+            <div class="card-head">
+              <h3>Perfil de riesgos de la ocupación</h3>
+              <span class="card-sub" id="radarSub"></span>
+            </div>
+            <div class="occ-picker" id="occPicker">
+              <input id="occInput" placeholder="Buscar ocupación (nombre o código ISCO)…" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" />
+              <div class="occ-menu" id="occMenu" role="listbox" hidden></div>
+            </div>
+            <div class="chart-wrap tall"><canvas id="chartRadar"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Ocupaciones más expuestas</h3>
+              <span class="card-sub" id="occSub"></span>
+            </div>
+            <div class="table-wrap">
+              <table id="occTable">
+                <thead>
+                  <tr><th>#</th><th>Ocupación (ISCO-88)</th><th class="num">Expuestos</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Fuente: matriz empleo-exposición europea (datos estáticos, 2011–2021). Panel orientado al mercado español con comparativa internacional.</span>
+
+        <div class="footer-legal">
+          <h4>Atribución y aviso legal</h4>
+          <p>
+            <strong>Fuente de datos:</strong> EuroJEM (European Job-Exposure Matrix), desarrollada en el marco del
+            proyecto <strong>EPHOR — Exposome Project for Health and Occupational Research</strong> (Karolinska Institutet).
+            Proyecto financiado por el programa <strong>Horizonte 2020 de la Unión Europea</strong>, en virtud del
+            acuerdo de subvención n.º <strong>874703</strong>.
+          </p>
+          <p>
+            Los datos están codificados según <strong>ISCO-88(COM)</strong> y son <strong>estimaciones modelizadas</strong>,
+            con una cobertura concentrada en <strong>Europa Occidental y del Norte</strong> (este export incluye solo
+            Alemania, España, Francia, Italia y Reino Unido). El año <strong>2023 se ha excluido</strong> por presentar
+            valores anómalos en el archivo de origen.
+          </p>
+          <p>
+            Este panel es una <strong>visualización independiente</strong> con fines informativos y educativos, <strong>sin
+            afiliación ni respaldo oficial</strong> de EPHOR, EuroJEM ni el Karolinska Institutet, y no representa opiniones
+            oficiales de la Comisión Europea. Los datos se ofrecen «tal cual», sin garantía de exactitud, exhaustividad o
+            adecuación a un fin concreto, y no deben emplearse como única base para decisiones clínicas, regulatorias o de
+            prevención de riesgos laborales.
+          </p>
+          <p class="footer-cite">
+            El uso de los datos de EuroJEM puede estar sujeto a sus condiciones (solicitudes:
+            <a href="mailto:eurojem@ki.se">eurojem@ki.se</a>). Más información del proyecto:
+            <a href="https://www.ephor-project.eu/" target="_blank" rel="noopener noreferrer">ephor-project.eu</a>.
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
