@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe EPHOR · Exposoma y salud laboral · Guía para dirección de PRL</title>
+  <meta name="description" content="Informe práctico sobre el proyecto europeo EPHOR y la matriz EuroJEM para directores de prevención de riesgos laborales en España." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== Estilos específicos del informe (no afectan al panel) ===== */
+    .rp-topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .rp-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 12px; cursor: pointer; text-decoration: none;
+      font-size: 13px; font-weight: 700; font-family: inherit;
+      color: #fff; border: 1px solid transparent; background: var(--grad-brand);
+      box-shadow: 0 6px 16px rgba(99,102,241,.35);
+      transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+    .rp-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(99,102,241,.45); }
+    .rp-btn.ghost { background: var(--glass); color: var(--text); border-color: var(--stroke); box-shadow: none; }
+    .rp-btn.ghost:hover { border-color: var(--brand-2); color: var(--text); }
+
+    .rp-layout { display: flex; align-items: flex-start; gap: 0; }
+    .rp-toc {
+      width: 280px; flex: 0 0 280px; padding: 28px 22px;
+      border-right: 1px solid var(--stroke-soft);
+      position: sticky; top: 83px; height: calc(100vh - 83px); overflow-y: auto;
+    }
+    .rp-toc h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-faint); margin: 0 0 16px; font-weight: 700; }
+    .rp-toc ol { list-style: none; counter-reset: toc; margin: 0; padding: 0; }
+    .rp-toc li { counter-increment: toc; margin: 2px 0; }
+    .rp-toc a {
+      display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border-radius: 10px;
+      color: var(--text-dim); text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: background .15s, color .15s; line-height: 1.3;
+    }
+    .rp-toc a::before { content: counter(toc); color: var(--text-faint); font-variant-numeric: tabular-nums; font-weight: 800; min-width: 14px; }
+    .rp-toc a:hover { background: var(--glass-strong); color: var(--text); }
+
+    .rp-main { flex: 1; min-width: 0; padding: 34px clamp(20px, 4vw, 60px) 60px; max-width: 1000px; }
+
+    .rp-hero { margin-bottom: 38px; }
+    .rp-eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
+      color: var(--brand-2); padding: 5px 12px; border-radius: 999px;
+      background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.25); margin-bottom: 16px;
+    }
+    .rp-hero h1 {
+      font-size: clamp(26px, 4vw, 40px); line-height: 1.12; margin: 0 0 16px; font-weight: 800; letter-spacing: .2px;
+      background: linear-gradient(90deg, #fff, #c7d2fe 60%, #67e8f9);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .rp-hero .lede { font-size: 17px; color: var(--text-dim); line-height: 1.6; max-width: 760px; }
+    .rp-meta-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; font-size: 12.5px; color: var(--text-faint); }
+    .rp-meta-row b { color: var(--text-dim); font-weight: 700; }
+
+    .rp-section { margin: 0 0 52px; scroll-margin-top: 100px; }
+    .rp-section > h2 {
+      font-size: 23px; font-weight: 800; margin: 0 0 6px; letter-spacing: .2px;
+      display: flex; align-items: baseline; gap: 12px;
+    }
+    .rp-section > h2 .num {
+      font-size: 14px; font-weight: 800; color: var(--brand-2);
+      font-variant-numeric: tabular-nums; opacity: .85;
+    }
+    .rp-section .sec-sub { color: var(--text-faint); font-size: 13.5px; margin: 0 0 20px; font-weight: 500; }
+    .rp-section h3 { font-size: 16.5px; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+    .rp-main p { color: var(--text-dim); line-height: 1.72; font-size: 14.5px; margin: 0 0 14px; }
+    .rp-main ul, .rp-main ol.body-list { color: var(--text-dim); line-height: 1.7; font-size: 14.5px; padding-left: 22px; margin: 0 0 16px; }
+    .rp-main li { margin: 6px 0; }
+    .rp-main strong { color: var(--text); font-weight: 700; }
+    .rp-main a.inl { color: var(--brand-2); text-decoration: underline; text-underline-offset: 2px; }
+    .rp-main a.inl:hover { color: #a5f3fc; }
+
+    sup.ref { font-size: 10.5px; vertical-align: super; line-height: 0; }
+    sup.ref a { color: var(--brand-1); text-decoration: none; font-weight: 800; padding: 0 1px; }
+    sup.ref a:hover { color: var(--brand-2); }
+
+    /* Tarjetas y estadísticas */
+    .rp-card {
+      background: var(--glass); border: 1px solid var(--stroke); border-radius: var(--radius);
+      padding: 22px 24px; margin: 18px 0; box-shadow: var(--shadow-soft);
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0; }
+    .stat {
+      background: var(--glass); border: 1px solid var(--stroke); border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+    .stat .v { font-size: 26px; font-weight: 800; line-height: 1.05;
+      background: var(--grad-teal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat .k { font-size: 11.5px; color: var(--text-faint); margin-top: 6px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; }
+    .stat .note { font-size: 11.5px; color: var(--text-dim); margin-top: 6px; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm); padding: 16px 18px 16px 20px; margin: 18px 0;
+      border: 1px solid var(--stroke); border-left-width: 4px; background: var(--glass);
+      font-size: 14px; color: var(--text-dim); line-height: 1.65;
+    }
+    .callout .ct { display: block; font-weight: 800; color: var(--text); margin-bottom: 6px; font-size: 13px; letter-spacing: .3px; text-transform: uppercase; }
+    .callout.key { border-left-color: var(--brand-2); }
+    .callout.warn { border-left-color: var(--ergo); }
+    .callout.es { border-left-color: var(--brand-3); }
+    .callout.action { border-left-color: var(--brand-1); }
+
+    /* Tablas */
+    .rp-table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--stroke); margin: 18px 0; }
+    table.rp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.rp-table th, table.rp-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--stroke-soft); }
+    table.rp-table thead th { background: var(--glass-strong); color: var(--text-dim); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; position: sticky; top: 0; }
+    table.rp-table tbody tr:last-child td { border-bottom: none; }
+    table.rp-table tbody tr:hover { background: var(--glass); }
+    table.rp-table td.num, table.rp-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .dom-tag { display: inline-block; padding: 2px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; color: #0b1120; }
+    .dom-chem { background: var(--chem); } .dom-phys { background: var(--phys); }
+    .dom-ergo { background: var(--ergo); } .dom-psy { background: var(--psy); color: #fff; }
+    .bar-cell { position: relative; }
+    .bar-cell .bar { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(34,211,238,.16); border-radius: 0 6px 6px 0; z-index: 0; }
+    .bar-cell span { position: relative; z-index: 1; }
+
+    /* Verificación */
+    .verif { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; letter-spacing: .4px; }
+    .verif.ok { background: rgba(52,211,153,.15); color: #6ee7b7; border: 1px solid rgba(52,211,153,.3); }
+    .verif.src { background: rgba(99,102,241,.15); color: #c7d2fe; border: 1px solid rgba(99,102,241,.3); }
+
+    /* Referencias */
+    ol.refs { counter-reset: r; list-style: none; padding: 0; margin: 14px 0; font-size: 12.5px; }
+    ol.refs li { counter-increment: r; padding: 8px 10px 8px 40px; position: relative; border-bottom: 1px solid var(--stroke-soft); color: var(--text-dim); line-height: 1.5; }
+    ol.refs li::before { content: counter(r); position: absolute; left: 10px; top: 8px; color: var(--brand-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+    ol.refs li:target { background: rgba(34,211,238,.08); border-radius: 8px; }
+    ol.refs a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+    ol.refs a:hover { color: var(--text); }
+
+    .top-link { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--text-faint); text-decoration: none; }
+    .top-link:hover { color: var(--brand-2); }
+
+    @media (max-width: 1000px) {
+      .rp-layout { flex-direction: column; }
+      .rp-toc { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--stroke-soft); }
+      .rp-toc ol { columns: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◑</span>
+      <div>
+        <h1>Exposoma laboral · Informe</h1>
+        <p class="subtitle">Proyecto EPHOR y matriz EuroJEM · Guía para la dirección de PRL en España</p>
+      </div>
+    </div>
+    <div class="rp-topbar-actions">
+      <a class="rp-btn ghost" href="index.html#panorama">↗ Abrir panel</a>
+    </div>
+  </header>
+
+  <div class="rp-layout">
+    <aside class="rp-toc">
+      <h2>Índice</h2>
+      <nav>
+        <ol>
+          <li><a href="#resumen">Resumen ejecutivo</a></li>
+          <li><a href="#contexto">Del riesgo aislado al exposoma</a></li>
+          <li><a href="#eurojem">EuroJEM: la fuente del panel</a></li>
+          <li><a href="#hallazgos">Hallazgos relevantes para España</a></li>
+          <li><a href="#economia">Impacto económico y vida laboral</a></li>
+          <li><a href="#regulacion">Implicaciones regulatorias y tecnológicas</a></li>
+          <li><a href="#dashboard">Cómo usar el dashboard</a></li>
+          <li><a href="#recomendaciones">Recomendaciones para PRL</a></li>
+          <li><a href="#fuentes">Fuentes, validación y notas</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="rp-main" id="top">
+      <div class="rp-hero">
+        <span class="rp-eyebrow">Informe técnico · Salud laboral basada en evidencia</span>
+        <h1>El exposoma de la vida laboral: qué aporta el proyecto EPHOR a la prevención de riesgos en España</h1>
+        <p class="lede">
+          EPHOR es el mayor proyecto europeo dedicado a medir, de forma integral, todas las exposiciones
+          que afectan a un trabajador a lo largo de su vida laboral. Este informe traduce sus resultados
+          a un lenguaje accionable para direcciones de prevención y los conecta con el
+          <a class="inl" href="index.html#panorama">panel interactivo</a> que acompaña a este documento.
+        </p>
+        <div class="rp-meta-row">
+          <span><b>Proyecto:</b> EPHOR (H2020, acuerdo n.º 874703)</span>
+          <span><b>Periodo:</b> enero 2020 – junio 2025</span>
+          <span><b>Fuente de datos del panel:</b> EuroJEM</span>
+          <span><b>Ámbito del informe:</b> aplicación a España</span>
+        </div>
+      </div>
+
+      <!-- 1. RESUMEN EJECUTIVO -->
+      <section class="rp-section" id="resumen">
+        <h2><span class="num">01</span> Resumen ejecutivo</h2>
+        <p class="sec-sub">Lo esencial para una dirección de prevención, en una página.</p>
+
+        <p>
+          El <strong>exposoma</strong> es el conjunto de todas las exposiciones a las que una persona está
+          sometida a lo largo de su vida (químicas, físicas, biológicas y psicosociales) y sus efectos
+          biológicos.<sup class="ref"><a href="#r1">1</a></sup> Aplicado al trabajo, el
+          <strong>exposoma de la vida laboral</strong> abarca tanto las exposiciones ocupacionales como las
+          ligadas al empleo (turnicidad, precariedad).<sup class="ref"><a href="#r2">2</a></sup>
+          El proyecto europeo <strong>EPHOR</strong> (<em>Exposome Project for Health and Occupational
+          Research</em>) ha construido una caja de herramientas para medir esas exposiciones combinadas y
+          su relación con las enfermedades no transmisibles (ENT).<sup class="ref"><a href="#r3">3</a></sup>
+        </p>
+
+        <div class="callout key">
+          <span class="ct">Cinco ideas clave</span>
+          <ul style="margin:0;">
+            <li><strong>El riesgo real es combinado.</strong> EPHOR pasa del modelo «una exposición → una enfermedad» al análisis de mezclas de riesgos concurrentes a lo largo de décadas.<sup class="ref"><a href="#r3">3</a></sup></li>
+            <li><strong>Existe una herramienta de cribado poblacional:</strong> EuroJEM, una matriz empleo-exposición que asigna riesgos estimados a cada ocupación (código ISCO).<sup class="ref"><a href="#r24">24</a></sup></li>
+            <li><strong>El trabajo nocturno es un riesgo de primer orden:</strong> la IARC lo clasifica como «probablemente carcinógeno» (Grupo 2A) y EPHOR lo ha estudiado con cohortes con participación española.<sup class="ref"><a href="#r26">26</a></sup></li>
+            <li><strong>La prevención es rentable:</strong> el coste de la morbilidad laboral europea se estima en 2–6&nbsp;% del PIB.<sup class="ref"><a href="#r15">15</a></sup></li>
+            <li><strong>Llega regulación nueva:</strong> presión sobre REACH (mezclas), clasificación de disruptores endocrinos y uso de sensores portátiles con implicaciones de protección de datos.<sup class="ref"><a href="#r43">43</a></sup></li>
+          </ul>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat"><div class="v">42,1 %</div><div class="k">Ruido · España 2021</div><div class="note">Mayor prevalencia de exposición del panel</div></div>
+          <div class="stat"><div class="v">41,3 %</div><div class="k">Radiación UV · España 2021</div><div class="note">Segundo agente más extendido</div></div>
+          <div class="stat"><div class="v">19 %</div><div class="k">Baja autonomía de decisión</div><div class="note">Principal riesgo psicosocial medido</div></div>
+          <div class="stat"><div class="v">13</div><div class="k">agentes en 4 dominios</div><div class="note">Conjunto completo del panel</div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-faint);">
+          Cifras calculadas sobre los datos de EuroJEM cargados en el panel (España, 2021, ambos sexos).
+          La prevalencia se expresa sobre la población de referencia del país; véase la
+          <a class="inl" href="#fuentes">nota metodológica</a>.
+        </p>
+      </section>
+
+      <!-- 2. CONTEXTO -->
+      <section class="rp-section" id="contexto">
+        <h2><span class="num">02</span> Del riesgo aislado al exposoma</h2>
+        <p class="sec-sub">Por qué cambia el paradigma de la evaluación de riesgos.</p>
+
+        <p>
+          Durante décadas, la higiene industrial ha evaluado un agente cada vez frente a una patología
+          concreta. La evidencia muestra que los factores estrictamente genéticos explican solo una
+          fracción de las enfermedades crónicas: el entorno y las exposiciones acumuladas pesan más.
+          El concepto de exposoma, propuesto por Christopher Wild en 2005, propone medir esa exposición
+          total a lo largo de la vida.<sup class="ref"><a href="#r1">1</a></sup>
+        </p>
+        <p>
+          EPHOR forma parte de la <strong>Red Europea del Exposoma Humano (EHEN)</strong>, lanzada en 2020
+          bajo el programa Horizonte 2020 (convocatoria SC1-BHC-28-2019). EHEN agrupa
+          <strong>9 proyectos</strong> complementarios (ATHLETE, EPHOR, EQUAL-LIFE, EXIMIOUS, EXPANSE,
+          HEAP, HEDIMED, LONGITOOLS y REMEDIA).<sup class="ref"><a href="#r7">7</a></sup>
+          EPHOR es el que se centra específicamente en el <strong>trabajo</strong>.<sup class="ref"><a href="#r14">14</a></sup>
+        </p>
+
+        <h3>Ficha del proyecto EPHOR</h3>
+        <div class="rp-table-wrap">
+          <table class="rp-table">
+            <tbody>
+              <tr><td><strong>Nombre</strong></td><td>Exposome Project for Health and Occupational Research (EPHOR)</td><td><span class="verif ok">verificado</span></td></tr>
+              <tr><td><strong>Financiación</strong></td><td>Horizonte 2020 · acuerdo de subvención n.º 874703</td><td><span class="verif ok">CORDIS</span></td></tr>
+              <tr><td><strong>Convocatoria / tipo</strong></td><td>SC1-BHC-28-2019 · acción de investigación e innovación (RIA)</td><td><span class="verif ok">CORDIS</span></td></tr>
+              <tr><td><strong>Coordinación</strong></td><td>TNO (Organización de los Países Bajos para la Investigación Científica Aplicada)</td><td><span class="verif ok">CORDIS</span></td></tr>
+              <tr><td><strong>Consorcio</strong></td><td>20 socios de 12 países</td><td><span class="verif ok">EPHOR</span></td></tr>
+              <tr><td><strong>Periodo</strong></td><td>enero de 2020 – junio de 2025</td><td><span class="verif ok">EPHOR</span></td></tr>
+              <tr><td><strong>Socio en España</strong></td><td>ISGlobal — Instituto de Salud Global de Barcelona</td><td><span class="verif ok">CORDIS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-faint);">
+          «CORDIS» indica contraste con la ficha oficial de la Comisión Europea; «EPHOR» indica contraste
+          con la web oficial del proyecto. El consorcio aparece como 20 socios en la síntesis oficial de
+          EPHOR; CORDIS desglosa 19 participantes además del coordinador.
+        </p>
+
+        <h3>El nodo español: ISGlobal</h3>
+        <p>
+          ISGlobal aporta experiencia en epidemiología del trabajo nocturno y la disrupción circadiana, y
+          lidera el estudio de caso de salud circadiana del proyecto.<sup class="ref"><a href="#r5">5</a></sup>
+          Para una dirección de PRL en España, esto significa que parte de la evidencia de EPHOR procede de
+          población trabajadora española y es directamente trasladable a nuestro contexto.
+        </p>
+      </section>
+
+      <!-- 3. EUROJEM -->
+      <section class="rp-section" id="eurojem">
+        <h2><span class="num">03</span> EuroJEM: la fuente de datos del panel</h2>
+        <p class="sec-sub">Qué es una matriz empleo-exposición y cómo leerla.</p>
+
+        <p>
+          Una <strong>matriz empleo-exposición</strong> (JEM, <em>Job-Exposure Matrix</em>) actúa como un
+          «diccionario» que asigna a cada ocupación una estimación de la <strong>probabilidad</strong> y la
+          <strong>intensidad</strong> de exposición a distintos agentes. Resuelve un problema práctico: es
+          inviable medir individualmente a millones de trabajadores, así que se estima el riesgo a partir de
+          su puesto.<sup class="ref"><a href="#r24">24</a></sup> EuroJEM es la matriz europea unificada,
+          alojada por el Instituto Karolinska.<sup class="ref"><a href="#r25">25</a></sup>
+        </p>
+
+        <div class="callout es">
+          <span class="ct">Qué contiene el panel que acompaña a este informe</span>
+          5 países (Alemania, España, Francia, Italia y Reino Unido) · años 2011–2021 · 289 ocupaciones
+          (clasificación ISCO-88) · <strong>13 agentes en 4 dominios</strong> · niveles de intensidad
+          bajo/medio/alto (los psicosociales se registran sin nivel).
+        </div>
+
+        <h3>Los 13 agentes del panel, por dominio</h3>
+        <div class="rp-table-wrap">
+          <table class="rp-table">
+            <thead><tr><th>Dominio</th><th>Agentes incluidos</th></tr></thead>
+            <tbody>
+              <tr><td><span class="dom-tag dom-chem">Químico / Mineral</span></td><td>Sílice cristalina, gases de motor diésel, níquel, polvo de madera</td></tr>
+              <tr><td><span class="dom-tag dom-phys">Físico</span></td><td>Ruido, radiación ultravioleta</td></tr>
+              <tr><td><span class="dom-tag dom-ergo">Ergonómico</span></td><td>Cargas pesadas, postura inclinada, brazos por encima del hombro, arrodillarse/agacharse, respiración acelerada</td></tr>
+              <tr><td><span class="dom-tag dom-psy">Psicosocial</span></td><td>Baja autonomía de decisión, exigencia laboral</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <span class="ct">Matiz importante</span>
+          El visor oficial de EPHOR lista 14 exposiciones; en este conjunto de datos no figura
+          <em>«empleo precario»</em> (<em>precarious employment</em>). Es decir, el panel cubre el conjunto
+          completo de la matriz descargada, pero EuroJEM como tecnología es más amplia (incluye matrices de
+          calor, radiación UV ampliada, enfermedades transmitidas por aire y empleo precario).<sup class="ref"><a href="#r2">2</a></sup>
+        </div>
+      </section>
+
+      <!-- 4. HALLAZGOS -->
+      <section class="rp-section" id="hallazgos">
+        <h2><span class="num">04</span> Hallazgos relevantes para España</h2>
+        <p class="sec-sub">Lectura de los datos del panel y de los estudios de EPHOR, aplicada a nuestro mercado.</p>
+
+        <h3>4.1 · Panorama de exposiciones en España (2021)</h3>
+        <p>
+          Estas son las prevalencias de exposición estimadas para España en 2021 (ambos sexos), calculadas
+          directamente sobre los datos del panel. Confirman que los riesgos <strong>físicos</strong>
+          (ruido, UV) y <strong>psicosociales</strong> (autonomía, exigencia) son los más extendidos en
+          número de personas, por delante de los riesgos químicos clásicos.
+        </p>
+        <div class="rp-table-wrap">
+          <table class="rp-table">
+            <thead><tr><th>#</th><th>Agente</th><th>Dominio</th><th class="num">Trabajadores expuestos</th><th class="num">Prevalencia</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Ruido</td><td><span class="dom-tag dom-phys">Físico</span></td><td class="num">19.724.342</td><td class="num bar-cell"><span class="bar" style="width:100%"></span><span>42,1 %</span></td></tr>
+              <tr><td>2</td><td>Radiación ultravioleta</td><td><span class="dom-tag dom-phys">Físico</span></td><td class="num">19.332.381</td><td class="num bar-cell"><span class="bar" style="width:98%"></span><span>41,3 %</span></td></tr>
+              <tr><td>3</td><td>Autonomía de decisión (baja)</td><td><span class="dom-tag dom-psy">Psicosocial</span></td><td class="num">8.892.936</td><td class="num bar-cell"><span class="bar" style="width:45%"></span><span>19,0 %</span></td></tr>
+              <tr><td>4</td><td>Exigencia laboral</td><td><span class="dom-tag dom-psy">Psicosocial</span></td><td class="num">8.312.923</td><td class="num bar-cell"><span class="bar" style="width:42%"></span><span>17,7 %</span></td></tr>
+              <tr><td>5</td><td>Postura inclinada</td><td><span class="dom-tag dom-ergo">Ergonómico</span></td><td class="num">4.683.514</td><td class="num bar-cell"><span class="bar" style="width:24%"></span><span>10,0 %</span></td></tr>
+              <tr><td>6</td><td>Respiración acelerada</td><td><span class="dom-tag dom-ergo">Ergonómico</span></td><td class="num">4.064.563</td><td class="num bar-cell"><span class="bar" style="width:21%"></span><span>8,7 %</span></td></tr>
+              <tr><td>7</td><td>Arrodillarse / agacharse</td><td><span class="dom-tag dom-ergo">Ergonómico</span></td><td class="num">3.681.021</td><td class="num bar-cell"><span class="bar" style="width:19%"></span><span>7,9 %</span></td></tr>
+              <tr><td>8</td><td>Brazos por encima del hombro</td><td><span class="dom-tag dom-ergo">Ergonómico</span></td><td class="num">3.656.388</td><td class="num bar-cell"><span class="bar" style="width:18%"></span><span>7,8 %</span></td></tr>
+              <tr><td>9</td><td>Cargas pesadas</td><td><span class="dom-tag dom-ergo">Ergonómico</span></td><td class="num">3.089.556</td><td class="num bar-cell"><span class="bar" style="width:16%"></span><span>6,6 %</span></td></tr>
+              <tr><td>10</td><td>Gases de motor diésel</td><td><span class="dom-tag dom-chem">Químico</span></td><td class="num">1.178.030</td><td class="num bar-cell"><span class="bar" style="width:6%"></span><span>2,5 %</span></td></tr>
+              <tr><td>11</td><td>Sílice cristalina</td><td><span class="dom-tag dom-chem">Químico</span></td><td class="num">1.092.109</td><td class="num bar-cell"><span class="bar" style="width:5%"></span><span>2,3 %</span></td></tr>
+              <tr><td>12</td><td>Polvo de madera</td><td><span class="dom-tag dom-chem">Químico</span></td><td class="num">418.068</td><td class="num bar-cell"><span class="bar" style="width:2%"></span><span>0,9 %</span></td></tr>
+              <tr><td>13</td><td>Níquel</td><td><span class="dom-tag dom-chem">Químico</span></td><td class="num">339.632</td><td class="num bar-cell"><span class="bar" style="width:2%"></span><span>0,7 %</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <span class="ct">Cómo interpretar la prevalencia</span>
+          La prevalencia se calcula sobre la <strong>población de referencia del país</strong> (≈ 46,8 M en
+          España en 2021), no sobre la población ocupada. Por eso conviene leerla como
+          <strong>indicador relativo</strong> para comparar agentes, sexos, países y años, y no como un
+          porcentaje exacto de la plantilla. Para análisis por ocupación, el panel usa el número absoluto de
+          expuestos. Son <strong>estimaciones modelizadas</strong>, útiles como cribado, no como medición de
+          un centro concreto.
+        </div>
+
+        <h3>4.2 · Una marcada brecha por sexo en los riesgos químicos y físicos</h3>
+        <p>
+          Los datos del panel para España (2021) muestran que las exposiciones químicas y físicas pesadas
+          recaen mayoritariamente en hombres, reflejo de la segregación ocupacional. Es un dato útil para
+          orientar la vigilancia de la salud y los planes de igualdad:
+        </p>
+        <ul>
+          <li><strong>Níquel:</strong> ≈ 323.000 hombres frente a ≈ 16.000 mujeres.</li>
+          <li><strong>Polvo de madera:</strong> ≈ 410.000 hombres frente a ≈ 8.000 mujeres.</li>
+          <li><strong>Gases de motor diésel:</strong> ≈ 1,10 M de hombres frente a ≈ 78.000 mujeres.</li>
+          <li><strong>Ruido:</strong> ≈ 10,6 M de hombres frente a ≈ 9,1 M de mujeres (brecha menor, exposición muy transversal).</li>
+        </ul>
+        <p>
+          Los riesgos <strong>psicosociales</strong> (autonomía, exigencia), en cambio, están repartidos de
+          forma mucho más equilibrada entre sexos, lo que los convierte en una prioridad de gestión
+          transversal a toda la plantilla.
+        </p>
+
+        <h3>4.3 · Trabajo nocturno y disrupción circadiana</h3>
+        <p>
+          Cerca del 20&nbsp;% de la población trabajadora europea realiza turnos no estándar o
+          nocturnos.<sup class="ref"><a href="#r32">32</a></sup> Desde 2007, la IARC clasifica el trabajo a
+          turnos con disrupción circadiana como <strong>«probablemente carcinógeno» (Grupo 2A)</strong>.<sup class="ref"><a href="#r32">32</a></sup>
+          EPHOR ha abordado este riesgo con la cohorte <strong>EPHOR-NIGHT</strong>, una de las piezas de
+          evidencia más sólidas y verificables del proyecto:
+        </p>
+        <div class="stat-grid">
+          <div class="stat"><div class="v">937</div><div class="k">trabajadores (20–65 años)</div><div class="note">4 países: España, Suecia, Dinamarca, Países Bajos</div></div>
+          <div class="stat"><div class="v">88 %</div><div class="k">mujeres</div><div class="note">Corrige el sesgo androcéntrico clásico</div></div>
+          <div class="stat"><div class="v">96 %</div><div class="k">sector sanitario</div><div class="note">35 % turno nocturno permanente</div></div>
+          <div class="stat"><div class="v">27 % / 18 %</div><div class="k">ansiedad / depresión</div><div class="note">Condiciones crónicas prevalentes en la cohorte</div></div>
+        </div>
+        <p>
+          En España, la recogida corrió a cargo de ISGlobal en el proyecto <strong>EXPONIT</strong>, con
+          participación de profesionales del <strong>Hospital Clínic de Barcelona</strong>, el
+          <strong>Parc de Salut Mar (IMIM)</strong> y <strong>Transports Metropolitans de Barcelona
+          (TMB)</strong>.<sup class="ref"><a href="#r34">34</a></sup> El estudio combinó cuestionarios,
+          evaluaciones ecológicas momentáneas por móvil, sensores portátiles (luz, actividad, frecuencia
+          cardiaca) y muestras biológicas, con un seguimiento a 2 años completado en junio de
+          2025.<sup class="ref"><a href="#r26">26</a></sup>
+        </p>
+        <div class="callout key">
+          <span class="ct">Implicación para PRL</span>
+          La turnicidad nocturna no es solo un factor de fatiga: tiene plausibilidad biológica como
+          carcinógeno y como inductor de alteraciones metabólicas, de sueño y de salud mental. Justifica
+          protocolos de vigilancia de la salud específicos para personal a turnos y medidas organizativas
+          (rotaciones, descansos, horarios de comidas).
+        </div>
+
+        <h3>4.4 · Nuevas matrices de exposición emergentes</h3>
+        <p>
+          Durante el proyecto, EPHOR ha desarrollado matrices de nueva generación que anticipan los riesgos
+          actuales y que conviene tener en el radar:<sup class="ref"><a href="#r2">2</a></sup>
+        </p>
+        <ul>
+          <li><strong>Heat-JEM</strong> — estrés térmico ocupacional, especialmente relevante en España por el calor extremo (construcción, agricultura, logística).</li>
+          <li><strong>JEM de radiación UV solar</strong> — agricultura, construcción en exterior, sector marítimo: base para la prevención del melanoma laboral.</li>
+          <li><strong>Airborne Disease / COVID-19-JEM</strong> — riesgo de contagio respiratorio por ocupación, útil para protocolos ante emergencias biológicas.</li>
+          <li><strong>Precarious Employment JEM</strong> — trata la precariedad contractual como una exposición crónica con efectos sobre la salud mental.</li>
+        </ul>
+      </section>
+
+      <!-- 5. ECONOMIA -->
+      <section class="rp-section" id="economia">
+        <h2><span class="num">05</span> Impacto económico y esperanza de vida laboral</h2>
+        <p class="sec-sub">El argumento de negocio de la prevención.</p>
+
+        <p>
+          EPHOR estima que las exposiciones laborales contribuyen a las ENT con una magnitud comparable a la
+          contaminación urbana o la obesidad, y que el coste asociado (morbilidad y pérdida de
+          productividad) equivale a entre el <strong>2&nbsp;% y el 6&nbsp;% del PIB</strong>
+          europeo.<sup class="ref"><a href="#r15">15</a></sup> Es un dato verificado en la ficha oficial del
+          proyecto y constituye el principal argumento económico para invertir en prevención.
+        </p>
+        <p>
+          Para traducir el daño biológico a términos económicos, EPHOR usa la <strong>esperanza de vida
+          laboral</strong> (WLE) y sus variantes: la esperanza de vida laboral <em>saludable</em> (HWLE) y
+          los <strong>años de vida laboral perdidos</strong> (WYL).<sup class="ref"><a href="#r16">16</a></sup>
+        </p>
+        <div class="callout warn">
+          <span class="ct">Uso prudente de estas métricas</span>
+          CORDIS confirma que EPHOR ha desarrollado herramientas y guías para aplicar WLE, HWLE y WYL en
+          evaluaciones de impacto en salud, y que esas herramientas se publican a través de WE-EXPOSE.
+          Para una empresa española, estas métricas deben emplearse como marco de análisis y comparación,
+          no como valores predeterminados: cualquier cuantificación económica debe adaptarse a la
+          estructura real de plantilla, absentismo, incapacidad y jubilación anticipada de la organización.
+          <sup class="ref"><a href="#r16">16</a></sup>
+        </div>
+        <p>
+          La caja de herramientas WE-EXPOSE (<a class="inl" href="https://www.we-expose.eu/" target="_blank" rel="noopener">we-expose.eu</a>)
+          publica código abierto (paquetes de Stata como <em>ephorhia</em> y modelos de exposición-respuesta)
+          para que las administraciones puedan estimar el coste de no actuar.<sup class="ref"><a href="#r29">29</a></sup>
+        </p>
+      </section>
+
+      <!-- 6. REGULACION -->
+      <section class="rp-section" id="regulacion">
+        <h2><span class="num">06</span> Implicaciones regulatorias y tecnológicas</h2>
+        <p class="sec-sub">Lo que viene y conviene anticipar.</p>
+
+        <h3>6.1 · Química: REACH, mezclas y disruptores endocrinos</h3>
+        <p>
+          En mayo de 2025, EHEN publicó el documento <em>«Unravelling the Exposome: A Call for Policy Action
+          on Environmental and Public Health»</em>.<sup class="ref"><a href="#r2">2</a></sup> Su diagnóstico:
+          de los más de 100.000 productos químicos en el mercado, solo del orden de unos cientos están bien
+          caracterizados toxicológicamente. El documento de EHEN pide reforzar <strong>REACH</strong> con un factor de
+          evaluación de <strong>mezclas</strong> y clasificar formalmente la <strong>disrupción
+          endocrina</strong> dentro del sistema GHS/CLP.<sup class="ref"><a href="#r2">2</a></sup>
+        </p>
+        <div class="callout action">
+          <span class="ct">Qué vigilar</span>
+          La evaluación de riesgo químico tiende a pasar del agente aislado a la <strong>mezcla</strong>.
+          Conviene revisar los inventarios de agentes químicos y anticipar cambios de clasificación
+          (CLP) que afecten a fichas de seguridad y límites de exposición.
+        </div>
+
+        <h3>6.2 · Sensores portátiles, «ciencia del trabajador» y RGPD</h3>
+        <p>
+          El abaratamiento de sensores y <em>wearables</em> permite medir la exposición individual
+          (partículas, ruido, luz, COV) de forma continua y a bajo coste, lo que EPHOR enmarca en la
+          <strong>«ciencia del trabajador»</strong>: dar al propio trabajador información sobre su
+          exposición.<sup class="ref"><a href="#r43">43</a></sup> El <em>EPHOR Policy Brief on Sensors</em>
+          advierte de los <strong>vacíos legales</strong> sobre titularidad y protección de esos datos
+          personales de salud.<sup class="ref"><a href="#r44">44</a></sup>
+        </p>
+        <div class="callout warn">
+          <span class="ct">Atención a la protección de datos</span>
+          Antes de desplegar sensores o wearables de exposición, hay que resolver bases de licitud,
+          consentimiento, finalidad y conservación bajo el RGPD y la normativa de vigilancia de la salud.
+          Los datos biométricos y de salud son categorías especiales.
+        </div>
+      </section>
+
+      <!-- 7. DASHBOARD -->
+      <section class="rp-section" id="dashboard">
+        <h2><span class="num">07</span> Cómo usar el dashboard</h2>
+        <p class="sec-sub">Guía rápida del panel que acompaña a este informe.</p>
+
+        <p>
+          El <a class="inl" href="index.html#panorama">panel interactivo</a> permite explorar los datos de
+          EuroJEM por país, sexo, año, agente y nivel de intensidad. Tiene dos pestañas:
+        </p>
+        <h3>Pestaña «Panorama»</h3>
+        <ul>
+          <li><strong>Prevalencia por país:</strong> compara España con Alemania, Francia, Italia y Reino Unido para el agente seleccionado.</li>
+          <li><strong>Distribución por intensidad:</strong> reparto de trabajadores expuestos en niveles bajo/medio/alto.</li>
+          <li><strong>Evolución temporal 2011–2021:</strong> tendencia del agente (ojo: 2022 no existe en la fuente de datos del panel y 2023 se excluye por datos anómalos).</li>
+          <li><strong>Brecha por sexo</strong> y <strong>ranking de exposiciones</strong> (clic en una barra para fijar el agente).</li>
+        </ul>
+        <h3>Pestaña «Combinación de riesgos por ocupación»</h3>
+        <ul>
+          <li><strong>Mapa de calor ocupación × riesgo:</strong> elige colorear por <em>nº de expuestos</em> (volumen) o por <em>intensidad</em> (Alto&gt;Medio&gt;Bajo). El modo «intensidad» es el más útil para prevención porque destaca la exposición severa aunque afecte a menos personas.</li>
+          <li><strong>Perfil de riesgos de la ocupación:</strong> busca un puesto por nombre o código ISCO y visualiza su patrón completo de exposiciones (radar).</li>
+          <li><strong>Ocupaciones más expuestas:</strong> tabla ordenable para el agente y filtros activos.</li>
+        </ul>
+        <div class="callout es">
+          <span class="ct">Flujo de trabajo sugerido</span>
+          1) Fija país = España y el año más reciente. 2) Identifica en el ranking los agentes dominantes.
+          3) Cambia a «Combinación de riesgos» y usa el modo «intensidad» para localizar las ocupaciones con
+          exposición severa. 4) Cruza esas ocupaciones con tu plantilla real para priorizar la vigilancia de
+          la salud y las evaluaciones específicas.
+        </div>
+      </section>
+
+      <!-- 8. RECOMENDACIONES -->
+      <section class="rp-section" id="recomendaciones">
+        <h2><span class="num">08</span> Recomendaciones para la dirección de PRL</h2>
+        <p class="sec-sub">Acciones priorizadas, basadas en la evidencia anterior.</p>
+
+        <ol class="body-list">
+          <li><strong>Usar EuroJEM como cribado, no como medición.</strong> Emplea el panel para priorizar dónde medir de verdad: las ocupaciones que aparecen con intensidad alta son candidatas a evaluación higiénica específica.</li>
+          <li><strong>Evaluar exposiciones combinadas.</strong> Incorpora el enfoque de mezclas al plan de prevención: muchos puestos acumulan ruido + ergonomía + agentes químicos a la vez.</li>
+          <li><strong>Protocolizar el trabajo nocturno y a turnos.</strong> Vigilancia de la salud específica, límites a la rotación, gestión de descansos y horarios de comida, con atención al impacto diferencial en mujeres.</li>
+          <li><strong>Reforzar la gestión psicosocial.</strong> La baja autonomía de decisión y la exigencia laboral son los riesgos más extendidos y transversales; integra su evaluación (p. ej., metodologías reconocidas en España) y mide resultados.</li>
+          <li><strong>Anticipar los riesgos emergentes.</strong> Calor (Heat-JEM) y radiación UV solar son especialmente relevantes en España; revisa medidas para trabajo en exterior y olas de calor.</li>
+          <li><strong>Preparar el cambio regulatorio químico.</strong> Revisa inventarios de agentes y anticipa la lógica de mezclas y la clasificación de disruptores endocrinos.</li>
+          <li><strong>Pilotar wearables con garantías.</strong> Si exploras sensores de exposición, resuelve primero el marco de protección de datos (RGPD) y la titularidad de la información.</li>
+          <li><strong>Construir el caso económico.</strong> Usa el argumento del 2–6&nbsp;% del PIB y las métricas de vida laboral para justificar la inversión preventiva ante la dirección general.</li>
+        </ol>
+      </section>
+
+      <!-- 9. FUENTES -->
+      <section class="rp-section" id="fuentes">
+        <h2><span class="num">09</span> Fuentes, validación y notas metodológicas</h2>
+        <p class="sec-sub">Trazabilidad de los datos y advertencias de uso.</p>
+
+        <h3>Cómo se ha validado este informe</h3>
+        <ul>
+          <li><strong>Cifras del panel (España):</strong> calculadas directamente sobre el conjunto de datos de EuroJEM cargado en el dashboard (archivo <code>exposoma-europa.csv</code> / <code>data.json</code>). Son reproducibles desde el propio panel.</li>
+          <li><strong>Datos institucionales</strong> (acuerdo 874703, convocatoria, coordinación TNO, participantes, ISGlobal como socio español, encaje en EHEN, coste 2–6&nbsp;% PIB): <span class="verif ok">contrastados</span> con CORDIS y la síntesis oficial de EPHOR.<sup class="ref"><a href="#r15">15</a></sup><sup class="ref"><a href="#r1">1</a></sup></li>
+          <li><strong>Cohorte EPHOR-NIGHT</strong> (937 participantes, 88&nbsp;% mujeres, 96&nbsp;% sanitario, distribución de turnos, prevalencia de ansiedad/depresión, seguimiento jun-2025): <span class="verif ok">contrastados</span> con la publicación científica indexada en PubMed.<sup class="ref"><a href="#r26">26</a></sup></li>
+          <li><strong>Fechas del proyecto, socios y alcance de herramientas WLE/HWLE/WYL:</strong> contrastados con la síntesis oficial de EPHOR y el seguimiento periódico de CORDIS.<sup class="ref"><a href="#r1">1</a></sup><sup class="ref"><a href="#r16">16</a></sup></li>
+        </ul>
+
+        <div class="callout warn">
+          <span class="ct">Notas metodológicas del conjunto de datos</span>
+          <ul style="margin:6px 0 0;">
+            <li><strong>Año 2022:</strong> no figura en la fuente de datos del panel (ausencia, no exclusión).</li>
+            <li><strong>Año 2023:</strong> excluido por valores anómalos (población en escala ~450× mayor y prevalencias &gt; 99 %).</li>
+            <li><strong>Prevalencia:</strong> trabajadores expuestos ÷ población de referencia del país (≈ población total, no población ocupada). Léase como indicador relativo.</li>
+            <li><strong>Naturaleza de los datos:</strong> estimaciones modelizadas (ISCO-88), con cobertura concentrada en Europa Occidental y del Norte. No deben ser la única base para decisiones de prevención.</li>
+          </ul>
+        </div>
+
+        <div class="callout key">
+          <span class="ct">Criterio editorial</span>
+          El documento se apoya en fuentes oficiales del proyecto y en literatura científica indexada. Las
+          afirmaciones se han redactado con enfoque aplicado a PRL en España, evitando extrapolaciones
+          cuantitativas que no estén respaldadas por una fuente oficial o por los datos del panel.
+        </div>
+
+        <h3>Referencias</h3>
+        <ol class="refs">
+          <li id="r1">Síntesis oficial de EPHOR: alcance del proyecto, fechas, socios, definición del exposoma laboral y principales logros. <a href="https://www.ephor-project.eu/ephor-summary" target="_blank" rel="noopener">ephor-project.eu/ephor-summary</a></li>
+          <li id="r2">Resultados y logros del proyecto (matrices nuevas, policy briefs, «Unravelling the Exposome») — EPHOR Achievements. <a href="https://www.ephor-toolbox.eu/achievements" target="_blank" rel="noopener">ephor-toolbox.eu/achievements</a></li>
+          <li id="r3">Definición del exposoma de la vida laboral y enfoque agnóstico — EPHOR Summary. <a href="https://www.ephor-project.eu/ephor-summary" target="_blank" rel="noopener">ephor-project.eu/ephor-summary</a></li>
+          <li id="r5">EPHOR en ISGlobal (nodo español, salud circadiana). <a href="https://www.isglobal.org/en/-/ephor" target="_blank" rel="noopener">isglobal.org/en/-/ephor</a></li>
+          <li id="r7">Red Europea del Exposoma Humano (EHEN) — Comisión Europea. <a href="https://research-and-innovation.ec.europa.eu/research-area/health/environment-climate-and-health/ehen_en" target="_blank" rel="noopener">research-and-innovation.ec.europa.eu/.../ehen_en</a></li>
+          <li id="r14">EPHOR en CORDIS — resultados (acuerdo 874703). <a href="https://cordis.europa.eu/project/id/874703/results" target="_blank" rel="noopener">cordis.europa.eu/project/id/874703/results</a></li>
+          <li id="r15">Ficha oficial del proyecto EPHOR (coordinación, socios, 2–6 % PIB, EHEN) — CORDIS. <a href="https://cordis.europa.eu/project/id/874703" target="_blank" rel="noopener">cordis.europa.eu/project/id/874703</a></li>
+          <li id="r16">Seguimiento periódico oficial del proyecto (megacohorte, EuroJEM, WE-EXPOSE, WLE/HWLE/WYL) — CORDIS. <a href="https://cordis.europa.eu/project/id/874703/reporting" target="_blank" rel="noopener">cordis.europa.eu/project/id/874703/reporting</a></li>
+          <li id="r24">EuroJEM — Instituto Karolinska. <a href="https://ki.se/en/imm/eurojem" target="_blank" rel="noopener">ki.se/en/imm/eurojem</a></li>
+          <li id="r25">About EuroJEM — Instituto Karolinska. <a href="https://ki.se/en/imm/eurojem/about-eurojem" target="_blank" rel="noopener">ki.se/en/imm/eurojem/about-eurojem</a></li>
+          <li id="r26">Cohorte EPHOR-NIGHT (937 trabajadores, 88 % mujeres, 96 % sanitario) — PubMed. <a href="https://pubmed.ncbi.nlm.nih.gov/41360449/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/41360449</a></li>
+          <li id="r29">Colección de herramientas WE-EXPOSE (OEV, protocolos, código Stata). <a href="https://www.we-expose.eu/tools-collection" target="_blank" rel="noopener">we-expose.eu/tools-collection</a></li>
+          <li id="r32">Estudio de caso de trabajo nocturno (IARC 2A; ~20 % de trabajadores a turnos) — WE-EXPOSE. <a href="https://www.we-expose.eu/study-protocol-night-shift-work" target="_blank" rel="noopener">we-expose.eu/study-protocol-night-shift-work</a></li>
+          <li id="r34">EXPONIT — ISGlobal (Hospital Clínic, Parc de Salut Mar/IMIM, TMB). <a href="https://www.isglobal.org/en/-/exponit" target="_blank" rel="noopener">isglobal.org/en/-/exponit</a></li>
+          <li id="r43">Beneficios de las nuevas tecnologías de sensores (policy brief) — EPHOR. <a href="https://www.ephor-project.eu/news/policy-brief-ephor-sensorsq32025.pdf" target="_blank" rel="noopener">ephor-project.eu/.../policy-brief-ephor-sensorsq32025.pdf</a></li>
+          <li id="r44">EPHOR policy brief on sensors. <a href="https://www.ephor-project.eu/news/ephor-policy-brief-on-sensors" target="_blank" rel="noopener">ephor-project.eu/news/ephor-policy-brief-on-sensors</a></li>
+        </ol>
+        <p style="font-size:12px;color:var(--text-faint);">
+          La numeración de referencias es interna y se mantiene para facilitar el cotejo dentro de esta
+          página. Fechas de acceso a las fuentes: junio de 2026.
+        </p>
+        <a class="top-link" href="#top">↑ Volver al inicio</a>
+      </section>
+
+      <footer class="footer">
+        <span>Informe independiente con fines informativos y educativos · Datos de EuroJEM (proyecto EPHOR) · 2011–2021.</span>
+        <div class="footer-legal">
+          <h4>Atribución y aviso legal</h4>
+          <p>
+            <strong>Fuente de datos:</strong> EuroJEM (European Job-Exposure Matrix), desarrollada en el marco del
+            proyecto <strong>EPHOR — Exposome Project for Health and Occupational Research</strong> (Karolinska Institutet).
+            Proyecto financiado por el programa <strong>Horizonte 2020 de la Unión Europea</strong>, en virtud del
+            acuerdo de subvención n.º <strong>874703</strong>.
+          </p>
+          <p>
+            Los datos están codificados según <strong>ISCO-88(COM)</strong> y son <strong>estimaciones modelizadas</strong>,
+            con una cobertura concentrada en <strong>Europa Occidental y del Norte</strong> (este conjunto incluye solo
+            Alemania, España, Francia, Italia y Reino Unido). El año <strong>2023 se ha excluido</strong> por presentar
+            valores anómalos en la fuente de datos del panel.
+          </p>
+          <p>
+            Este informe es una <strong>elaboración independiente</strong>, <strong>sin afiliación ni respaldo oficial</strong>
+            de EPHOR, EuroJEM ni el Karolinska Institutet, y no representa opiniones oficiales de la Comisión Europea.
+            Los datos se ofrecen «tal cual», sin garantía de exactitud, exhaustividad o adecuación a un fin concreto, y
+            no deben emplearse como única base para decisiones clínicas, regulatorias o de prevención de riesgos laborales.
+          </p>
+          <p class="footer-cite">
+            El uso de los datos de EuroJEM puede estar sujeto a sus condiciones (solicitudes:
+            <a href="mailto:eurojem@ki.se">eurojem@ki.se</a>). Más información del proyecto:
+            <a href="https://www.ephor-project.eu/" target="_blank" rel="noopener noreferrer">ephor-project.eu</a>.
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
